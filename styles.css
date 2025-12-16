@@ -1,0 +1,139 @@
+/* Estilos Generales y del Contenedor */
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    background-color: #f0f0f0;
+    font-family: Arial, sans-serif;
+}
+
+.ruleta-container {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Estilos de la Ruleta */
+.ruleta {
+    width: 400px;
+    height: 400px;
+    border-radius: 50%;
+    background-color: #999; /* Fondo de fallback */
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+    /* Transición para la animación de giro */
+    transition: transform 5s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+/* Estilos del Indicador (Punta Blanca) */
+.indicador {
+    position: absolute;
+    top: -20px; /* Colócalo por encima del círculo */
+    left: 50%;
+    transform: translateX(-50%);
+    width: 0;
+    height: 0;
+    border-left: 15px solid transparent;
+    border-right: 15px solid transparent;
+    border-bottom: 25px solid white;
+    z-index: 10;
+}
+
+/* Estilos del Centro/Logo */
+.centro {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 100px;
+    height: 100px;
+    background-color: white;
+    border-radius: 50%;
+    border: 5px solid #d40511; /* Borde Rojo Coca-Cola */
+    z-index: 5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo {
+    width: 70px; /* Tamaño del logo dentro del centro */
+    height: auto;
+}
+
+/* Estilos de los Segmentos */
+.segmento {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%; /* Mitad del ancho del contenedor */
+    height: 100%; /* Todo el alto del contenedor */
+    transform-origin: 100% 50%; /* Punto de rotación en el centro derecho */
+    overflow: hidden;
+
+    /* Propiedad clave: Define la forma de cuña de pastel */
+    /* Crea un triángulo con la base en el centro del círculo */
+    /* Para un segmento de 45 grados: 0% 0%, 100% 50%, 0% 100% (esto es para el área) */
+    /* Usaremos la rotación para posicionarlos */
+    clip-path: polygon(0% 0%, 100% 50%, 0% 100%);
+}
+
+/* Contenido de los Segmentos */
+.segmento span {
+    position: absolute;
+    /* Posiciona el texto a lo largo del segmento */
+    top: 50%;
+    left: 40px; /* Ajusta la distancia desde el centro */
+    transform: rotate(45deg) translateY(-50%) translateX(20px);
+    width: 10px; /* Ancho para evitar desbordamiento */
+    color: white;
+    font-weight: bold;
+    font-size: 14px;
+    text-align: left;
+}
+
+/* Colores y Rotación para cada Segmento (45 grados por segmento) */
+
+/* Rojo (Coca-Cola) */
+.premio-1 { background-color: #d40511; transform: rotate(0deg); }
+.premio-3 { background-color: #d40511; transform: rotate(90deg); }
+.premio-5 { background-color: #d40511; transform: rotate(180deg); }
+.premio-7 { background-color: #d40511; transform: rotate(270deg); }
+
+.premio-2 { background-color: #f5e4c3; transform: rotate(45deg); }
+.premio-4 { background-color: #f5e4c3; transform: rotate(135deg); }
+.premio-6 { background-color: #f5e4c3; transform: rotate(225deg); }
+.premio-8 { background-color: #f5e4c3; transform: rotate(315deg); }
+
+#girar-btn {
+    margin-top: 20px;
+    padding: 10px 20px;
+    font-size: 18px;
+    background-color: #d40511;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+#girar-btn:hover {
+    background-color: #a8040d;
+}
+
+#girar-btn:disabled {
+    background-color: #ccc;
+    cursor: not-allowed;
+}
+
+#resultado {
+    margin-top: 15px;
+    font-size: 20px;
+    font-weight: bold;
+    color: #333;
+}
